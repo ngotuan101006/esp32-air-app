@@ -1,7 +1,0 @@
-﻿esp32_air_station/secrets.h
-secrets.h
-*.o
-*.elf
-*.bin
-__pycache__/
-.DS_Store
