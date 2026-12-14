@@ -18,9 +18,9 @@ Trạm quan trắc chất lượng không khí sử dụng vi điều khiển **
 | Thành viên | Nhánh Git | Nhiệm vụ chính | File phụ trách |
 | :--- | :--- | :--- | :--- |
 | **Tuấn** | `tuan-hw-algo` | Thiết kế mạch & đấu nối phần cứng ESP32-S3; đọc cảm biến **PMS5003** (UART), **SHT31**, **BME280/BMP280**, **OLED** (I2C) và nút `BOOT` chuyển trang; lọc nhiễu, hiệu chỉnh PM2.5, tính AQI, NowCast, gợi ý nguồn bụi & cờ độ tin cậy (`RH > 85%`) | `esp32_air_station/pms.c/h`, `sht31.c/h`, `bme280.c/h`, `i2c_hal.h`, `filter.c/h`, `pm_correct.c/h`, `aqi.c/h`, `nowcast.c/h`, `insight.c/h`, `oled.c/h` |
-| **Công** | `cong-web-env` | Phối hợp với nhóm Web/PWA để hiển thị, định dạng và kiểm thử nhóm số liệu môi trường (nhiệt độ, độ ẩm, áp suất), trạng thái cảm biến và cờ cảnh báo độ ẩm cao (`RH > 85%` / độ tin cậy PM2.5) | `esp32_air_station/web_ui.h`, `esp32_air_station/air-app/index.html` |
+| **Công** | `cong-web-env` | Đóng gói JSON API, cấu hình & đẩy dữ liệu lên MQTT Cloud (EMQX), kiểm tra toàn vẹn số liệu môi trường & cờ cảnh báo độ ẩm cao (`RH > 85%`) | `esp32_air_station/api_json.c`, `esp32_air_station/api_json.h`, `esp32_air_station/secrets.example.h`, `.gitignore`, `esp32_air_station/.gitignore` |
 | **Dũng** | `dung-web-pwa` | Xây dựng bố cục giao diện Web/PWA trên điện thoại và trình duyệt, thang đo AQI, biểu đồ lịch sử, cấu hình PWA và triển khai GitHub Pages | `esp32_air_station/web_ui.h`, `esp32_air_station/air-app/index.html`, `manifest.json`, `service-worker.js`, `icons/*` |
-| **Khánh** | `khanh-net-integration` | Quản lý kết nối Wi-Fi, đồng bộ thời gian NTP & trạm tham chiếu, đẩy dữ liệu MQTT Cloud (EMQX), đóng gói JSON API, bảo mật `secrets.h`, tích hợp các module vào `.ino`, duy trì `pc_tools` và tài liệu | `esp32_air_station/esp32_air_station.ino`, `api_json.c/h`, `secrets.example.h`, `pc_tools/*`, `README.md`, `README.txt` |
+| **Khánh** | `khanh-net-integration` | Ghép nối hệ thống trong `.ino` (FreeRTOS 2 Core, Wi-Fi, NTP, trạm chuẩn), chạy kiểm thử & hiệu chuẩn trên PC (`pc_tools`) và tài liệu | `esp32_air_station/esp32_air_station.ino`, `pc_tools/*`, `README.md`, `README.txt` |
 
 ---
 
